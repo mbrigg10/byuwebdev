@@ -52,6 +52,7 @@ a:hover {
     color: #ffffff;
     margin-left: 18px;
     text-decoration: none;
+    white-space: nowrap;
 }
 
 #banner a:hover {
@@ -180,6 +181,13 @@ ol ul {
     .half.right {
         float: none;
         width: 100%;
+    }
+    #banner div {
+        width: 100%;
+        line-height: 2;
+    }
+    #banner a {
+        margin: 0 14px 0 0;
     }
     #hero-caption {
         position: static;
