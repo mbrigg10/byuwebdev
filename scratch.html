@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="McKray Briggs's from-scratch page about BYU sports.">
+    <title>Cougar Nation | McKray Briggs</title>
+    <!-- My own stylesheet, written from scratch -->
+    <link rel="stylesheet" href="scratch.css">
+</head>
+<body>
+
+    <!-- DIV 1: sticky banner with navigation -->
+    <div id="banner">
+        <h1>COUGAR NATION</h1>
+        <div>
+            <a href="index.html">Professional Site</a>
+            <a href="resume.html">Résumé</a>
+            <a href="trivia.html">BYU Trivia App</a>
+            <a href="#stats">Stats</a>
+            <a href="#highlights">Highlights</a>
+        </div>
+    </div>
+
+    <!-- DIV 2: hero image with a positioned caption (DIV 3) -->
+    <div id="hero">
+        <img src="gameday.svg" alt="Illustration of a football and basketball on a stadium field under the lights">
+        <div id="hero-caption">Why I bleed blue: my favorite things about BYU sports</div>
+    </div>
+
+    <!-- DIV 4: main content -->
+    <div id="content">
+
+        <div class="card" id="top">
+            <h2>Welcome to My BYU Sports Page</h2>
+            <p>Nothing beats a fall Saturday in Provo or a packed Marriott Center in the winter. This page is all about the teams I love to cheer for. Jump straight to the <a href="#stats">interactive football stats</a>, watch some <a href="#highlights">highlights</a>, or test yourself with my <a href="trivia.html">BYU trivia game</a>.</p>
+        </div>
+
+        <div class="card">
+            <h2>My Top Reasons to Be a Cougar Fan</h2>
+            <ol>
+                <li>The history
+                    <ul>
+                        <li>A national championship in 1984</li>
+                        <li>Ty Detmer won the Heisman Trophy in 1990</li>
+                    </ul>
+                </li>
+                <li>The venues
+                    <ul>
+                        <li>LaVell Edwards Stadium with the mountains right behind it</li>
+                        <li>The Marriott Center for basketball</li>
+                    </ul>
+                </li>
+                <li>The new era
+                    <ul>
+                        <li>BYU joined the Big 12 in 2023</li>
+                        <li>Big games against big-name opponents every year</li>
+                    </ul>
+                </li>
+                <li>The fans, who travel everywhere the team goes</li>
+            </ol>
+        </div>
+
+        <!-- Two side-by-side boxes, positioned with floats -->
+        <div class="card half">
+            <h3>Football</h3>
+            <p>Fall is all about football. My favorite part is the energy in the stadium when the sun goes down behind the mountains and the lights come on.</p>
+        </div>
+        <div class="card half right">
+            <h3>Basketball</h3>
+            <p>When football ends, basketball takes over. I love watching the Cougars, and I play pickup ball myself whenever I get the chance.</p>
+        </div>
+        <div class="clear"></div>
+
+        <!-- On-page anchor target -->
+        <div class="card" id="highlights">
+            <h2>2025 Season Highlights</h2>
+            <div class="video-wrap">
+                <iframe src="https://www.youtube.com/embed/2MyubjnPNsU" title="2025 BYU Football Season Recap" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <p><small>Video: "2025 BYU Football Season Recap" from the BYU Cougars YouTube channel.</small></p>
+        </div>
+
+        <!-- Live, interactive Tableau Public dashboard (on-page anchor target) -->
+        <div class="card" id="stats">
+            <h2>A History of BYU Football (Interactive)</h2>
+            <p>Hover over any bar or point to see the details. This live Tableau Public dashboard was made by Sterling Weed.</p>
+            <div class='tableauPlaceholder' id='vizBYUFootball' style='position: relative'>
+                <noscript><a href='#'><img alt='A History of BYU Football' src='https://public.tableau.com/static/images/AH/AHistoryofBYUFootball/BYUFootball/1_rss.png' style='border: none' /></a></noscript>
+                <object class='tableauViz' style='display:none;'>
+                    <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+                    <param name='embed_code_version' value='3' />
+                    <param name='site_root' value='' />
+                    <param name='name' value='AHistoryofBYUFootball/BYUFootball' />
+                    <param name='tabs' value='no' />
+                    <param name='toolbar' value='yes' />
+                    <param name='static_image' value='https://public.tableau.com/static/images/AH/AHistoryofBYUFootball/BYUFootball/1.png' />
+                    <param name='animate_transition' value='yes' />
+                    <param name='display_static_image' value='yes' />
+                    <param name='display_spinner' value='yes' />
+                    <param name='display_overlay' value='yes' />
+                    <param name='display_count' value='yes' />
+                    <param name='language' value='en-US' />
+                </object>
+            </div>
+            <script type='text/javascript'>
+                var divElement = document.getElementById('vizBYUFootball');
+                var vizElement = divElement.getElementsByTagName('object')[0];
+                vizElement.style.width = '100%';
+                vizElement.style.height = (divElement.offsetWidth * 1.4) + 'px';
+                var scriptElement = document.createElement('script');
+                scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                vizElement.parentNode.insertBefore(scriptElement, vizElement);
+            </script>
+        </div>
+
+        <div class="card" style="text-align: center">
+            <h2>Think You Know BYU Sports?</h2>
+            <p>Put your knowledge to the test in my timed trivia game.</p>
+            <a class="big-button" href="trivia.html">Play BYU Trivia</a>
+            <p><a href="#top">Back to top &uarr;</a></p>
+        </div>
+
+    </div>
+
+    <div id="footer">
+        &copy; 2026 McKray Briggs &middot; <a href="index.html">Back to my professional site</a>
+        <br>This is a personal fan page and is not affiliated with Brigham Young University.
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+/* ==========================================================
+   overwrite.css  —  McKray's custom styles
+   Linked LAST in the <head> so these rules override the
+   Business Casual theme (css/styles.css) without editing it.
+   Palette: BYU-inspired royal blue, navy and white.
+   ========================================================== */
+
+:root {
+  --royal: #0062b8;
+  --navy: #002e5d;
+  --ice: #eaf2fb;
+  --bs-primary: #0062b8;
+  --bs-primary-rgb: 0, 98, 184;
+  --bs-link-color: #0062b8;
+  --bs-link-hover-color: #002e5d;
+}
+
+/* Page background: swap the theme's brown overlay for navy */
+body {
+  background-image: linear-gradient(rgba(0, 30, 64, 0.55), rgba(0, 30, 64, 0.55)), url("bg.jpg");
+}
+
+/* Big site title at the top */
+.text-faded {
+  color: #ffffff;
+}
+.site-heading .site-heading-upper.text-primary {
+  color: #9cc8f2 !important;
+  letter-spacing: 0.15em;
+  font-size: 1.4rem;
+}
+.site-heading .site-heading-lower {
+  font-weight: 200;
+}
+
+/* Navigation bar + footer */
+#mainNav,
+.footer {
+  background-color: rgba(0, 46, 93, 0.95);
+}
+#mainNav .navbar-brand,
+#mainNav .navbar-nav .nav-item.active .nav-link,
+#mainNav .navbar-nav .nav-item.active .nav-link:hover {
+  color: #ffffff;
+}
+#mainNav .navbar-nav .nav-item.active .nav-link {
+  border-bottom: 3px solid #ffffff;
+}
+@media (min-width: 992px) {
+  #mainNav .navbar-nav .nav-item .nav-link:hover {
+    color: #9cc8f2;
+  }
+}
+
+/* Content cards: cream -> clean white with a royal accent */
+.bg-faded {
+  background-color: rgba(255, 255, 255, 0.96);
+  color: #1c2733;
+}
+.section-heading .section-heading-upper {
+  color: var(--royal);
+  letter-spacing: 0.12em;
+}
+.section-heading .section-heading-lower {
+  color: var(--navy);
+}
+
+/* Call-to-action band: tan -> royal blue */
+.cta {
+  background-color: rgba(0, 98, 184, 0.9);
+}
+
+/* Buttons */
+.btn-primary {
+  --bs-btn-bg: #0062b8;
+  --bs-btn-border-color: #0062b8;
+  --bs-btn-hover-bg: #002e5d;
+  --bs-btn-hover-border-color: #002e5d;
+  --bs-btn-active-bg: #002e5d;
+  --bs-btn-active-border-color: #002e5d;
+  color: #ffffff;
+}
+
+/* ---------- Résumé page ---------- */
+.resume-block {
+  text-align: left;
+}
+.resume-item {
+  border-left: 4px solid var(--royal);
+  padding-left: 1.25rem;
+  margin-bottom: 2rem;
+}
+.resume-item:last-child {
+  margin-bottom: 0;
+}
+.resume-item h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.15rem;
+  color: var(--navy);
+}
+.resume-meta {
+  font-family: "Raleway", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--royal);
+  margin-bottom: 0.5rem;
+}
+.resume-item ul {
+  margin-bottom: 0;
+}
+.resume-item li {
+  line-height: 1.6;
+  margin-bottom: 0.3rem;
+}
+.skill-tag {
+  display: inline-block;
+  background: var(--ice);
+  color: var(--navy);
+  border: 1px solid #b9d3ee;
+  border-radius: 2rem;
+  padding: 0.3rem 0.9rem;
+  margin: 0 0.4rem 0.6rem 0;
+  font-family: "Raleway", sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.resume-jump a {
+  margin: 0 0.25rem 0.5rem;
+}
+
+/* Small "quick facts" list on the home page */
+.quick-facts li {
+  border-bottom: 1px solid rgba(0, 98, 184, 0.35);
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.8rem;
+}

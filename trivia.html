@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BYU Trivia Challenge | McKray Briggs</title>
+<style>
+  :root {
+    --navy: #002e5d;
+    --royal: #0062b8;
+    --ice: #eaf2fb;
+    --good: #1f8a4c;
+    --bad: #c0392b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
+    background: linear-gradient(160deg, var(--navy) 0%, #00427f 55%, var(--royal) 100%);
+    color: #1c2733;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px;
+    color: #fff;
+  }
+  header a { color: #fff; font-weight: bold; text-decoration: none; margin-left: 16px; }
+  header a:hover { text-decoration: underline; }
+  header h1 { margin: 0; font-size: 1.2em; letter-spacing: 2px; }
+  .panel {
+    width: min(720px, 94vw);
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin: 18px 0 40px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  }
+  h2 { color: var(--navy); margin-top: 0; }
+  .hidden { display: none !important; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .choice-btn, .btn {
+    border: 2px solid var(--royal);
+    background: #fff;
+    color: var(--navy);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.08s, background 0.15s;
+  }
+  .choice-btn:hover, .btn:hover { background: var(--ice); }
+  .choice-btn:active, .btn:active { transform: scale(0.97); }
+  .choice-btn.selected { background: var(--royal); color: #fff; }
+  .btn.primary { background: var(--royal); color: #fff; }
+  .btn.primary:hover { background: var(--navy); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .setup-label { font-weight: bold; color: var(--navy); margin: 18px 0 8px; display: block; }
+  .stats {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: var(--navy);
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .streak-fire { color: #e86f1c; }
+  .timer-track {
+    height: 10px;
+    background: var(--ice);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .timer-bar {
+    height: 100%;
+    width: 100%;
+    background: var(--royal);
+    transition: width 0.1s linear, background 0.3s;
+  }
+  .category-tag {
+    display: inline-block;
+    background: var(--ice);
+    color: var(--royal);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 0.8em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  #question { font-size: 1.35em; color: var(--navy); margin: 12px 0 18px; }
+  #answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .answer {
+    border: 2px solid #c9dcf0;
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px;
+    font: inherit;
+    font-size: 1.02em;
+    color: var(--navy);
+    cursor: pointer;
+    text-align: left;
+  }
+  .answer:hover:not(:disabled) { border-color: var(--royal); background: var(--ice); }
+  .answer.correct { background: var(--good); border-color: var(--good); color: #fff; }
+  .answer.wrong { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .answer.removed { visibility: hidden; }
+  .answer:disabled { cursor: default; }
+  #feedback { min-height: 3.2em; margin: 16px 0 6px; font-weight: bold; }
+  #feedback .fact { display: block; font-weight: normal; color: #44566b; margin-top: 4px; }
+  .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .big-score { font-size: 3em; color: var(--royal); font-weight: bold; margin: 6px 0; }
+  .grade { font-size: 1.2em; color: var(--navy); font-weight: bold; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.95em; }
+  th, td { padding: 8px; border-bottom: 1px solid #e1eaf4; text-align: left; }
+  th { color: var(--royal); }
+  .pop { animation: pop 0.35s ease; }
+  @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  @media (max-width: 560px) {
+    #answers { grid-template-columns: 1fr; }
+    .panel { padding: 22px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>BYU TRIVIA CHALLENGE</h1>
+  <nav>
+    <a href="scratch.html">Back to Cougar Nation</a>
+    <a href="index.html">Professional Site</a>
+  </nav>
+</header>
+
+<!-- SETUP SCREEN -->
+<section class="panel" id="setup">
+  <h2>How well do you know the Cougars?</h2>
+  <p>You get 10 questions with a countdown on each one. Answer fast for bonus points, build a streak to earn up to 3&times; points, and use your <strong>50/50</strong> lifeline once per game.</p>
+
+  <span class="setup-label">Pick a category</span>
+  <div class="row" id="categoryRow">
+    <button class="choice-btn selected" data-cat="all">Everything</button>
+    <button class="choice-btn" data-cat="football">Football</button>
+    <button class="choice-btn" data-cat="basketball">Basketball</button>
+    <button class="choice-btn" data-cat="campus">Campus &amp; Traditions</button>
+  </div>
+
+  <span class="setup-label">Pick a difficulty</span>
+  <div class="row" id="difficultyRow">
+    <button class="choice-btn" data-time="20">Freshman (20s)</button>
+    <button class="choice-btn selected" data-time="15">Starter (15s)</button>
+    <button class="choice-btn" data-time="8">All-American (8s)</button>
+  </div>
+
+  <p id="bestLine" style="margin-top: 22px; color: #44566b;"></p>
+  <button class="btn primary" id="startBtn" style="margin-top: 6px; font-size: 1.1em;">Start Game</button>
+</section>
+
+<!-- GAME SCREEN -->
+<section class="panel hidden" id="game">
+  <div class="stats">
+    <span id="progress">Question 1 / 10</span>
+    <span id="streak">Streak: 0</span>
+    <span id="score">Score: 0</span>
+  </div>
+  <div class="timer-track"><div class="timer-bar" id="timerBar"></div></div>
+  <span class="category-tag" id="catTag">Football</span>
+  <div id="question">Question text</div>
+  <div id="answers"></div>
+  <div id="feedback"></div>
+  <div class="footer-row">
+    <button class="btn" id="fiftyBtn">50/50 Lifeline</button>
+    <span id="timeLeft" style="font-weight: bold; color: var(--navy);"></span>
+    <button class="btn primary hidden" id="nextBtn">Next &rarr;</button>
+  </div>
+</section>
+
+<!-- RESULTS SCREEN -->
+<section class="panel hidden" id="results">
+  <h2>Final Whistle!</h2>
+  <div class="big-score" id="finalScore">0</div>
+  <div class="grade" id="grade"></div>
+  <p id="resultDetails"></p>
+  <p id="newBest" style="color: var(--good); font-weight: bold;"></p>
+  <table>
+    <thead><tr><th>#</th><th>Question</th><th>Result</th><th>Points</th></tr></thead>
+    <tbody id="reviewBody"></tbody>
+  </table>
+  <div class="row" style="margin-top: 20px;">
+    <button class="btn primary" id="againBtn">Play Again</button>
+    <button class="btn" id="menuBtn">Change Settings</button>
+    <a class="btn" href="scratch.html" style="text-decoration: none;">Back to Cougar Nation</a>
+  </div>
+</section>
+
+<script>
+// ---------- Question bank ----------
+// a = the correct answer (it's always first here; choices are shuffled at runtime)
+const QUESTIONS = [
+  { cat: "football", q: "In what year did BYU win the college football national championship?", a: "1984", w: ["1977", "1990", "1996"], fact: "The 1984 Cougars went 13-0." },
+  { cat: "football", q: "Which BYU quarterback won the Heisman Trophy in 1990?", a: "Ty Detmer", w: ["Steve Young", "Jim McMahon", "Robbie Bosco"], fact: "Detmer is still BYU's only Heisman winner." },
+  { cat: "football", q: "BYU's football stadium is named after which legendary coach?", a: "LaVell Edwards", w: ["Bronco Mendenhall", "Kalani Sitake", "Gary Crowton"], fact: "LaVell Edwards coached BYU from 1972 to 2000." },
+  { cat: "football", q: "About how many games did LaVell Edwards win as BYU's head coach?", a: "257", w: ["198", "301", "164"], fact: "His 257 wins are by far the most in program history." },
+  { cat: "football", q: "Which conference did BYU join in 2023?", a: "Big 12", w: ["Pac-12", "Mountain West", "Big Ten"], fact: "Before that, BYU football played as an independent starting in 2011." },
+  { cat: "football", q: "Which former BYU quarterback was named MVP of Super Bowl XXIX with the 49ers?", a: "Steve Young", w: ["Jim McMahon", "Ty Detmer", "Marc Wilson"], fact: "Young threw a Super Bowl-record 6 touchdown passes in that game." },
+  { cat: "football", q: "Zach Wilson was drafted 2nd overall in the 2021 NFL Draft by which team?", a: "New York Jets", w: ["Jacksonville Jaguars", "San Francisco 49ers", "Atlanta Falcons"], fact: "Wilson threw 33 touchdown passes in his final season at BYU." },
+  { cat: "football", q: "In what year did Kalani Sitake become BYU's head football coach?", a: "2016", w: ["2011", "2019", "2005"], fact: "Sitake played fullback at BYU before he coached there." },
+  { cat: "football", q: "BYU's in-state rivalry game against Utah is known as what?", a: "The Holy War", w: ["The Iron Bowl", "The Civil War", "The Backyard Brawl"], fact: "It's one of the most heated rivalries in the West." },
+  { cat: "football", q: "Which former BYU quarterback became a do-everything player for the New Orleans Saints?", a: "Taysom Hill", w: ["Max Hall", "John Beck", "Jaren Hall"], fact: "Hill has lined up at QB, tight end and on special teams." },
+  { cat: "basketball", q: "Which BYU guard was the 2011 national player of the year?", a: "Jimmer Fredette", w: ["Danny Ainge", "Tyler Haws", "Brandon Davies"], fact: "\"Jimmermania\" swept the country in 2011." },
+  { cat: "basketball", q: "What is the name of BYU's basketball arena?", a: "Marriott Center", w: ["Huntsman Center", "Smith Fieldhouse", "Delta Center"], fact: "It's one of the largest on-campus arenas in the country." },
+  { cat: "basketball", q: "Which BYU star won the 1981 Wooden Award and later played in the NBA?", a: "Danny Ainge", w: ["Shawn Bradley", "Michael Smith", "Jimmer Fredette"], fact: "Ainge also played Major League Baseball for the Toronto Blue Jays." },
+  { cat: "basketball", q: "Kevin Young left which NBA team's coaching staff to become BYU's head coach in 2024?", a: "Phoenix Suns", w: ["Utah Jazz", "Boston Celtics", "Golden State Warriors"], fact: "Young was an assistant coach with the Suns." },
+  { cat: "basketball", q: "How far did Jimmer Fredette's BYU team go in the 2011 NCAA Tournament?", a: "Sweet 16", w: ["Final Four", "First round", "Elite Eight"], fact: "BYU lost to Florida in overtime in the Sweet 16." },
+  { cat: "campus", q: "In what city is BYU located?", a: "Provo", w: ["Orem", "Salt Lake City", "Logan"], fact: "Provo sits right at the base of the Wasatch Mountains." },
+  { cat: "campus", q: "What is the name of BYU's cougar mascot?", a: "Cosmo", w: ["Rocky", "Swoop", "Coug"], fact: "Cosmo has been BYU's mascot since 1953." },
+  { cat: "campus", q: "What is the title of BYU's fight song?", a: "Rise and Shout", w: ["Go Cougs", "Hail to the Blue", "Cougar Pride"], fact: "You'll hear it after every BYU touchdown." },
+  { cat: "campus", q: "What are BYU's school colors?", a: "Blue and white", w: ["Red and white", "Blue and gold", "Navy and orange"], fact: "BYU has used royal blue, navy and white over the years." },
+  { cat: "campus", q: "Which mountain range rises right behind LaVell Edwards Stadium?", a: "Wasatch Range", w: ["Uinta Mountains", "Rocky Mountains Front Range", "Sierra Nevada"], fact: "The view of the mountains is a big part of game day in Provo." }
+];
+
+const ROUND_LENGTH = 10;
+
+// ---------- State ----------
+let settings = { cat: "all", time: 15 };
+let round = [], index = 0, score = 0, streak = 0, bestStreak = 0;
+let timeLeft = 0, timerId = null, answered = false, fiftyUsed = false;
+let review = [];
+
+// ---------- Helpers ----------
+const $ = (id) => document.getElementById(id);
+const shuffle = (arr) => {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+function show(id) {
+  ["setup", "game", "results"].forEach((s) => $(s).classList.toggle("hidden", s !== id));
+}
+function bestKey() { return "byuTriviaBest_" + settings.cat + "_" + settings.time; }
+function getBest() {
+  try { return parseInt(localStorage.getItem(bestKey()) || "0", 10); } catch (e) { return 0; }
+}
+function setBest(v) {
+  try { localStorage.setItem(bestKey(), String(v)); } catch (e) { /* storage unavailable: ignore */ }
+}
+function multiplier() { return streak >= 5 ? 3 : streak >= 3 ? 2 : 1; }
+function updateBestLine() {
+  const best = getBest();
+  $("bestLine").textContent = best > 0 ? "Your best score with these settings: " + best : "No high score yet with these settings. Set one!";
+}
+
+// ---------- Setup screen ----------
+function wireChoices(rowId, key, attr) {
+  $(rowId).querySelectorAll("button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $(rowId).querySelectorAll("button").forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      settings[key] = attr === "time" ? parseInt(btn.dataset.time, 10) : btn.dataset.cat;
+      updateBestLine();
+    });
+  });
+}
+wireChoices("categoryRow", "cat", "cat");
+wireChoices("difficultyRow", "time", "time");
+updateBestLine();
+
+// ---------- Game flow ----------
+function startGame() {
+  const pool = settings.cat === "all" ? QUESTIONS : QUESTIONS.filter((q) => q.cat === settings.cat);
+  round = shuffle(pool).slice(0, Math.min(ROUND_LENGTH, pool.length));
+  index = 0; score = 0; streak = 0; bestStreak = 0; fiftyUsed = false; review = [];
+  $("fiftyBtn").disabled = false;
+  show("game");
+  loadQuestion();
+}
+
+function loadQuestion() {
+  const q = round[index];
+  answered = false;
+  $("progress").textContent = "Question " + (index + 1) + " / " + round.length;
+  $("score").textContent = "Score: " + score;
+  renderStreak();
+  $("catTag").textContent = q.cat === "campus" ? "Campus & Traditions" : q.cat;
+  $("question").textContent = q.q;
+  $("feedback").innerHTML = "";
+  $("nextBtn").classList.add("hidden");
+  $("fiftyBtn").disabled = fiftyUsed;
+
+  const box = $("answers");
+  box.innerHTML = "";
+  shuffle([q.a, ...q.w]).forEach((choice) => {
+    const b = document.createElement("button");
+    b.className = "answer";
+    b.textContent = choice;
+    b.addEventListener("click", () => choose(b, choice));
+    box.appendChild(b);
+  });
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerId);
+  timeLeft = settings.time;
+  const bar = $("timerBar");
+  bar.style.width = "100%";
+  bar.style.background = "var(--royal)";
+  const startedAt = Date.now();
+  timerId = setInterval(() => {
+    const elapsed = (Date.now() - startedAt) / 1000;
+    timeLeft = Math.max(0, settings.time - elapsed);
+    const pct = (timeLeft / settings.time) * 100;
+    bar.style.width = pct + "%";
+    if (pct < 30) bar.style.background = "var(--bad)";
+    $("timeLeft").textContent = Math.ceil(timeLeft) + "s";
+    if (timeLeft <= 0) { clearInterval(timerId); timeUp(); }
+  }, 100);
+}
+
+function renderStreak() {
+  const m = multiplier();
+  $("streak").innerHTML = "Streak: " + streak + (m > 1 ? ' <span class="streak-fire">(' + m + "&times; points!)</span>" : "");
+}
+
+function lockAnswers(correctText) {
+  $("answers").querySelectorAll(".answer").forEach((b) => {
+    b.disabled = true;
+    if (b.textContent === correctText) b.classList.add("correct");
+  });
+  $("fiftyBtn").disabled = true;
+  $("nextBtn").textContent = index === round.length - 1 ? "See Results" : "Next →";
+  $("nextBtn").classList.remove("hidden");
+}
+
+function choose(btn, choice) {
+  if (answered) return;
+  answered = true;
+  clearInterval(timerId);
+  const q = round[index];
+  let points = 0;
+  if (choice === q.a) {
+    streak++;
+    bestStreak = Math.max(bestStreak, streak);
+    const speedBonus = Math.round((timeLeft / settings.time) * 50);
+    points = (100 + speedBonus) * multiplier();
+    score += points;
+    $("feedback").innerHTML = '<span style="color: var(--good)">Touchdown! +' + points + " points</span>" + '<span class="fact">' + q.fact + "</span>";
+    $("score").classList.remove("pop"); void $("score").offsetWidth; $("score").classList.add("pop");
+  } else {
+    streak = 0;
+    btn.classList.add("wrong");
+    $("feedback").innerHTML = '<span style="color: var(--bad)">Fumble! The answer was ' + q.a + ".</span>" + '<span class="fact">' + q.fact + "</span>";
+  }
+  review.push({ q: q.q, ok: choice === q.a, points });
+  $("score").textContent = "Score: " + score;
+  renderStreak();
+  lockAnswers(q.a);
+}
+
+function timeUp() {
+  if (answered) return;
+  answered = true;
+  streak = 0;
+  const q = round[index];
+  $("feedback").innerHTML = '<span style="color: var(--bad)">Delay of game! The answer was ' + q.a + ".</span>" + '<span class="fact">' + q.fact + "</span>";
+  review.push({ q: q.q, ok: false, points: 0, timeout: true });
+  renderStreak();
+  lockAnswers(q.a);
+}
+
+function useFifty() {
+  if (fiftyUsed || answered) return;
+  fiftyUsed = true;
+  $("fiftyBtn").disabled = true;
+  const q = round[index];
+  const wrongs = shuffle([...$("answers").querySelectorAll(".answer")].filter((b) => b.textContent !== q.a));
+  wrongs.slice(0, 2).forEach((b) => { b.classList.add("removed"); b.disabled = true; });
+}
+
+function next() {
+  index++;
+  if (index < round.length) loadQuestion();
+  else finish();
+}
+
+function finish() {
+  clearInterval(timerId);
+  show("results");
+  const correct = review.filter((r) => r.ok).length;
+  $("finalScore").textContent = score;
+  const pct = correct / round.length;
+  $("grade").textContent =
+    pct === 1 ? "Perfect game: Heisman-worthy!" :
+    pct >= 0.8 ? "All-American performance!" :
+    pct >= 0.6 ? "Solid starter. Keep studying the playbook." :
+    pct >= 0.4 ? "Walk-on potential. Hit the film room!" :
+    "Time to brush up on your Cougar history!";
+  $("resultDetails").textContent = correct + " of " + round.length + " correct  ·  Longest streak: " + bestStreak;
+  const best = getBest();
+  if (score > best) {
+    setBest(score);
+    $("newBest").textContent = best > 0 ? "New high score! (Previous best: " + best + ")" : "New high score!";
+  } else {
+    $("newBest").textContent = "High score to beat: " + best;
+  }
+  $("reviewBody").innerHTML = review.map((r, i) =>
+    "<tr><td>" + (i + 1) + "</td><td>" + r.q + "</td><td>" +
+    (r.ok ? "✅" : r.timeout ? "⏱️" : "❌") + "</td><td>" + r.points + "</td></tr>"
+  ).join("");
+}
+
+// ---------- Buttons ----------
+$("startBtn").addEventListener("click", startGame);
+$("nextBtn").addEventListener("click", next);
+$("fiftyBtn").addEventListener("click", useFifty);
+$("againBtn").addEventListener("click", startGame);
+$("menuBtn").addEventListener("click", () => { updateBestLine(); show("setup"); });
+</script>
+</body>
+</html>
